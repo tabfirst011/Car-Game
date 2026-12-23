@@ -1,0 +1,19 @@
+{
+  "name": "Neon Rush 4-Lane",
+  "short_name": "NeonRush",
+  "description": "2D Neon Night Highway car game with accelerator, brake, steering handle, two-way 4-lane traffic, and fiery crash animations.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060812",
+  "theme_color": "#060812",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

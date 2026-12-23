@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#060812" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Neon Rush — 4-Lane Highway</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <!-- Open-source web icons from cdnjs (Font Awesome 6.7.2 Free) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Neon HUD -->
+    <header class="hud-wrap" aria-label="Game status bar">
+      <div class="hud">
+        <div class="hud-stat hud-score">
+          <span class="hud-icon" data-fallback="road"><i class="fa-solid fa-road" aria-hidden="true"></i></span>
+          <div class="hud-meta">
+            <span class="hud-label">Score</span>
+            <strong class="hud-value" id="hud-score">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-stat hud-speed">
+          <span class="hud-icon cyan" data-fallback="gauge"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
+          <div class="hud-meta">
+            <span class="hud-label">KM/H · <span id="hud-gear">N</span></span>
+            <strong class="hud-value" id="hud-speed">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-stat hud-best">
+          <span class="hud-icon gold" data-fallback="trophy"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+          <div class="hud-meta">
+            <span class="hud-label">Best</span>
+            <strong class="hud-value" id="hud-best">0</strong>
+          </div>
+        </div>
+
+        <button class="hud-btn" id="btn-sound" type="button" aria-label="Toggle sound" aria-pressed="false">
+          <span id="sound-icon-slot" data-fallback="volume"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
+        </button>
+
+        <button class="hud-btn" id="btn-pause" type="button" aria-label="Pause game">
+          <span data-fallback="pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></span>
+        </button>
+      </div>
+
+      <!-- Live Speed / RPM Throttle Bar -->
+      <div class="rpm-track" aria-hidden="true">
+        <div class="rpm-fill" id="rpm-fill"></div>
+      </div>
+    </header>
+
+    <!-- Full-bleed 2D Game Canvas -->
+    <main class="stage">
+      <canvas id="gameCanvas" aria-label="4-lane neon highway car game"></canvas>
+
+      <!-- Two-Way Lane Indicator -->
+      <div class="lane-legend" id="lane-legend" aria-hidden="true">
+        <span class="legend-oncoming">
+          <span data-fallback="down"><i class="fa-solid fa-arrow-down"></i></span> ONCOMING
+        </span>
+        <span class="legend-same">
+          <span data-fallback="up"><i class="fa-solid fa-arrow-up"></i></span> SAME WAY
+        </span>
+      </div>
+
+      <!-- Subtle live prompt before first gas press -->
+      <div class="gas-prompt hidden" id="gas-prompt" aria-hidden="true">
+        <span data-fallback="gas"><i class="fa-solid fa-angles-up"></i></span>
+        <span>HOLD GAS TO RACE</span>
+      </div>
+
+      <!-- Start Overlay -->
+      <section class="overlay" id="overlay-start" aria-label="Start screen">
+        <div class="overlay-card">
+          <div class="title-badge">
+            <span data-fallback="car"><i class="fa-solid fa-car-side" aria-hidden="true"></i></span>
+            <span>4-LANE TWO-WAY HIGHWAY</span>
+          </div>
+          <h1 class="game-title">NEON <span>RUSH</span></h1>
+          <p class="overlay-sub">
+            Hold <strong>GAS</strong> to launch and race faster up to <strong>320 km/h</strong>. Dodge traffic in all 4 lanes — hit any car and you burn!
+          </p>
+
+          <div class="mini-legend">
+            <div class="mini-item">
+              <span class="mini-icon" data-fallback="handle"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i></span>
+              <span>Handle</span>
+            </div>
+            <div class="mini-item">
+              <span class="mini-icon green" data-fallback="gas"><i class="fa-solid fa-angles-up" aria-hidden="true"></i></span>
+              <span>Hold Gas</span>
+            </div>
+            <div class="mini-item">
+              <span class="mini-icon red" data-fallback="brake"><i class="fa-solid fa-hand" aria-hidden="true"></i></span>
+              <span>Brake</span>
+            </div>
+            <div class="mini-item">
+              <span class="mini-icon fire" data-fallback="fire"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+              <span>Crash = Burn</span>
+            </div>
+          </div>
+
+          <button class="action-btn primary" id="btn-start" type="button">
+            <span data-fallback="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            <span>START ENGINE</span>
+          </button>
+
+          <p class="hint-text">Keyboard: Arrow keys / WASD • Space to Brake • P to Pause</p>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section class="overlay hidden" id="overlay-pause" aria-label="Paused">
+        <div class="overlay-card compact">
+          <div class="title-badge pause-badge">
+            <span data-fallback="pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></span>
+            <span>PAUSED</span>
+          </div>
+          <div class="overlay-actions">
+            <button class="action-btn primary" id="btn-resume" type="button">
+              <span data-fallback="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+              <span>RESUME</span>
+            </button>
+            <button class="action-btn secondary" id="btn-restart-pause" type="button">
+              <span data-fallback="restart"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></span>
+              <span>RESTART</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crash / Burned Game Over Overlay -->
+      <section class="overlay hidden overlay-burn" id="overlay-gameover" aria-label="Game over">
+        <div class="overlay-card burn-card">
+          <div class="burn-emblem">
+            <span data-fallback="fire"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i></span>
+          </div>
+          <h2 class="burn-title">CAR BURNED!</h2>
+          <p class="overlay-sub" id="crash-reason">Collision on the neon night highway.</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Score</span>
+              <strong id="final-score">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Best</span>
+              <strong id="final-best">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Distance</span>
+              <strong id="final-distance">0 m</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Top Speed</span>
+              <strong id="final-top-speed">0 km/h</strong>
+            </div>
+          </div>
+
+          <button class="action-btn fire-btn" id="btn-retry" type="button">
+            <span data-fallback="restart"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></span>
+            <span>DRIVE AGAIN</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Touch Control Deck (Handle + Brake + Gas Accelerator) -->
+    <footer class="controls" aria-label="Driving controls">
+      <div class="control-group steer-group" role="group" aria-label="Steering handle">
+        <button class="ctrl-btn steer-btn" id="btn-left" type="button" aria-label="Steer left">
+          <span class="ctrl-icon" data-fallback="left"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></span>
+          <span class="ctrl-label">LEFT</span>
+        </button>
+        <button class="ctrl-btn steer-btn" id="btn-right" type="button" aria-label="Steer right">
+          <span class="ctrl-icon" data-fallback="right"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>
+          <span class="ctrl-label">RIGHT</span>
+        </button>
+      </div>
+
+      <div class="control-group pedal-group" role="group" aria-label="Pedals">
+        <button class="ctrl-btn brake-btn" id="btn-brake" type="button" aria-label="Brake">
+          <span class="ctrl-icon" data-fallback="brake"><i class="fa-solid fa-hand" aria-hidden="true"></i></span>
+          <span class="ctrl-label">BRAKE</span>
+        </button>
+        <button class="ctrl-btn gas-btn" id="btn-gas" type="button" aria-label="Accelerator">
+          <span class="ctrl-icon" data-fallback="gas"><i class="fa-solid fa-angles-up" aria-hidden="true"></i></span>
+          <span class="ctrl-label">GAS</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

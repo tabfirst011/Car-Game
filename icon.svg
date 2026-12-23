@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d1f"/>
+      <stop offset="100%" stop-color="#05070f"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#0e1424"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38f9ff"/>
+      <stop offset="55%" stop-color="#00b7ff"/>
+      <stop offset="100%" stop-color="#0066cc"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ff2d20"/>
+      <stop offset="55%" stop-color="#ff8c00"/>
+      <stop offset="100%" stop-color="#ffe55c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="108" y="0" width="296" height="512" fill="url(#road)"/>
+  <rect x="104" y="0" width="8" height="512" fill="#00f0ff" opacity="0.8"/>
+  <rect x="400" y="0" width="8" height="512" fill="#ff2d78" opacity="0.8"/>
+  <!-- Median divider -->
+  <rect x="249" y="0" width="5" height="512" fill="#fbbf24" opacity="0.9"/>
+  <rect x="258" y="0" width="5" height="512" fill="#fbbf24" opacity="0.9"/>
+  <!-- Lane dashes -->
+  <g fill="#cbd5e1" opacity="0.55">
+    <rect x="178" y="28" width="5" height="54" rx="2"/>
+    <rect x="178" y="138" width="5" height="54" rx="2"/>
+    <rect x="178" y="248" width="5" height="54" rx="2"/>
+    <rect x="178" y="358" width="5" height="54" rx="2"/>
+    <rect x="329" y="28" width="5" height="54" rx="2"/>
+    <rect x="329" y="138" width="5" height="54" rx="2"/>
+    <rect x="329" y="248" width="5" height="54" rx="2"/>
+    <rect x="329" y="358" width="5" height="54" rx="2"/>
+  </g>
+  <!-- Headlight beams -->
+  <polygon points="298,176 268,42 326,42" fill="#7df9ff" opacity="0.22"/>
+  <polygon points="362,176 336,42 392,42" fill="#7df9ff" opacity="0.22"/>
+  <!-- Car silhouette -->
+  <g transform="translate(274 166)">
+    <rect x="6" y="14" width="98" height="196" rx="28" fill="#000" opacity="0.45"/>
+    <rect x="0" y="0" width="110" height="206" rx="28" fill="url(#carBody)"/>
+    <rect x="47" y="4" width="16" height="198" fill="#e0faff" opacity="0.82"/>
+    <rect x="16" y="46" width="78" height="44" rx="14" fill="#0a162b"/>
+    <rect x="20" y="132" width="70" height="32" rx="10" fill="#0a162b"/>
+    <rect x="12" y="4" width="24" height="10" rx="5" fill="#e0ffff"/>
+    <rect x="74" y="4" width="24" height="10" rx="5" fill="#e0ffff"/>
+    <rect x="14" y="196" width="24" height="8" rx="4" fill="#ff2d55"/>
+    <rect x="72" y="196" width="24" height="8" rx="4" fill="#ff2d55"/>
+  </g>
+  <!-- Flame accent badge on left lane -->
+  <path d="M180 280c12-26 30-42 26-74 20 18 32 42 26 70 8-8 12-18 14-28 16 24 18 68-8 94-18 18-52 18-68 0-18-20-16-46 10-62z" fill="url(#flame)" opacity="0.95"/>
+  <path d="M198 308c6-12 14-20 12-34 10 10 16 20 12 34 8 10 4 28-8 36-14 8-28-4-24-22 2-6 4-10 8-14z" fill="#fff3b0"/>
+</svg>
